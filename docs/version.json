@@ -1,10 +1,10 @@
 {
   "site": "agent-tools",
   "tools": {
-    "trunc": "0.4.15",
-    "tb": "0.1.35",
-    "dotsync": "0.16.0",
-    "tdd-ratchet": "1.1.8",
+    "trunc": "0.4.16",
+    "tb": "0.1.36",
+    "dotsync": "0.16.1",
+    "tdd-ratchet": "1.1.9",
     "oc": "0.3.23"
   }
 }
