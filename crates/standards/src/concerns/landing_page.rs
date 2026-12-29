@@ -82,6 +82,36 @@ mod tests {
         }
     }
 
+    /// Every tool's page takes its look from a stylesheet this site serves, so a
+    /// fix to it reaches them all, and one that a page still links can't be deleted.
+    #[test]
+    fn pages_use_the_shared_styles() {
+        let mut failures = Vec::new();
+
+        for tool in checked_tools().filter(|tool| !NOT_APPLICABLE.contains(tool)) {
+            let page = read(tools_dir().join(tool).join("docs/index.html"));
+            let linked = page
+                .split_once("<link rel=\"stylesheet\" href=\"https://tools.maxeonyx.com/")
+                .and_then(|(_, rest)| rest.split_once('"'))
+                .map(|(path, _)| path);
+            match linked {
+                None => failures.push(format!(
+                    "{tool}: docs/index.html does not link https://tools.maxeonyx.com/site/v1.css"
+                )),
+                Some(path) if !workspace_root().join("docs").join(path).is_file() => {
+                    failures.push(format!(
+                        "{tool}: docs/index.html links {path}, which docs/ does not have"
+                    ));
+                }
+                Some(_) => {}
+            }
+        }
+
+        if !failures.is_empty() {
+            panic!("shared-styles findings:\n  {}", failures.join("\n  "));
+        }
+    }
+
     fn check_github_homepage(tool: &str, site_url: &str, failures: &mut Vec<String>) {
         let cargo_toml = read(tools_dir().join(tool).join("Cargo.toml"));
         let Some(repository) = evidence::package_field(&cargo_toml, "repository") else {
