@@ -81,7 +81,7 @@ mod tests {
         };
 
         for token in content.split(|character: char| {
-            character.is_whitespace() || character == '<' || character == '"' || character == '`'
+            character.is_whitespace() || matches!(character, '<' | '>' | '"' | '`')
         }) {
             let url = token
                 .trim_end_matches(|character: char| {

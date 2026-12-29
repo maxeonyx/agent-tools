@@ -42,6 +42,7 @@
     "standards::standards$concerns::integration_policy::tests::unprotected_integration_fixture_fails": "passing",
     "standards::standards$concerns::interactive_usage::tests::interactive_usage": "pending",
     "standards::standards$concerns::landing_page::tests::landing_page": "passing",
+    "standards::standards$concerns::landing_page::tests::pages_use_the_shared_styles": "pending",
     "standards::standards$concerns::latest_ci_green::tests::latest_ci_green": "passing",
     "standards::standards$concerns::markdown_no_hard_wrap::tests::fixture_unwrapped_markdown_is_accepted": "passing",
     "standards::standards$concerns::markdown_no_hard_wrap::tests::fixture_wrapped_blockquote_is_rejected": "passing",

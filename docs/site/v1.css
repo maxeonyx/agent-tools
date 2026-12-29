@@ -1,0 +1,85 @@
+/* The look of every maxeonyx agent-tools page, served at
+   https://tools.maxeonyx.com/site/v1.css
+
+   A page pins this version by linking it. An edit here reaches every page that
+   links it, with no release of any tool. So a change that would need a page's
+   markup to change goes in a new v2.css, and this file stays while a page uses it. */
+
+:root {
+  color-scheme: light dark;
+  --text: 44.5rem; /* the width of the text column */
+  --bg: light-dark(#f7f8f5, #101512);
+  --fg: light-dark(#1b211d, #dfe8e2);
+  --muted: light-dark(#5a655f, #9aa8a1);
+  --border: light-dark(#d7ddd5, #2a3831);
+  --code-bg: light-dark(#edf2eb, #17211c);
+  --accent: light-dark(#0f766e, #5eead4);
+  --str: light-dark(#2b7843, #95dba7);
+  --cmd: light-dark(#0f5f9a, #8cc7ff);
+  --comment: light-dark(#636d68, #819089);
+}
+
+/* Three columns: the text, and equal space each side of it. */
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 4rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr min(var(--text), 100%) 1fr;
+  align-content: start;
+  font: 1rem/1.6 "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--fg);
+  background: var(--bg) radial-gradient(circle at 15% -10%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 45%);
+}
+body > * { grid-column: 2; }
+
+/* A code block is centred across all three columns: as wide as the text, or as
+   its longest line, up to the page's padding. Past that it scrolls. */
+pre {
+  grid-column: 1 / -1;
+  justify-self: center;
+  box-sizing: border-box;
+  min-width: min(var(--text), 100%);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-bg);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+h1, h2, h3, p, dl, dd, ol { margin: 0 0 1rem; }
+h1 { font-size: 2.5rem; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+h1 + p { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+h2 { font-size: 1.3rem; font-weight: 600; margin-top: 1.5rem; }
+pre { margin: 0 0 1.5rem; }
+a { color: var(--cmd); }
+
+pre, code { font-family: "JetBrains Mono", "SF Mono", "Fira Code", "Consolas", monospace; }
+code { font-size: 0.9em; padding: 0.15em 0.4em; border-radius: 4px; background: var(--code-bg); overflow-wrap: anywhere; }
+dt code { padding: 0; background: none; }
+.cmd { color: var(--cmd); font-weight: 500; }
+.str { color: var(--str); }
+.comment { color: var(--comment); }
+
+/* Commands and what they do: <dt><code>, <dd>. */
+dt { margin-bottom: 0.25rem; }
+dd { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+
+/* "Copy", on the line above the code block it copies. */
+button {
+  padding: 0.25rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--border));
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+footer { margin-top: 1rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }

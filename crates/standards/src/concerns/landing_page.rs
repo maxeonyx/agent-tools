@@ -70,7 +70,7 @@ mod tests {
             }
 
             let tool_site = read(tools_dir().join(tool).join("docs/index.html"));
-            if !tool_site.contains("https://tools.maxeonyx.com") {
+            if !tool_site.contains("href=\"https://tools.maxeonyx.com\"") {
                 failures.push(format!(
                     "{tool}: tool site does not link back to https://tools.maxeonyx.com"
                 ));
@@ -79,6 +79,36 @@ mod tests {
 
         if !failures.is_empty() {
             panic!("landing-page findings:\n  {}", failures.join("\n  "));
+        }
+    }
+
+    /// Every tool's page takes its look from a stylesheet this site serves, so a
+    /// fix to it reaches them all, and one that a page still links can't be deleted.
+    #[test]
+    fn pages_use_the_shared_styles() {
+        let mut failures = Vec::new();
+
+        for tool in checked_tools().filter(|tool| !NOT_APPLICABLE.contains(tool)) {
+            let page = read(tools_dir().join(tool).join("docs/index.html"));
+            let linked = page
+                .split_once("<link rel=\"stylesheet\" href=\"https://tools.maxeonyx.com/")
+                .and_then(|(_, rest)| rest.split_once('"'))
+                .map(|(path, _)| path);
+            match linked {
+                None => failures.push(format!(
+                    "{tool}: docs/index.html does not link https://tools.maxeonyx.com/site/v1.css"
+                )),
+                Some(path) if !workspace_root().join("docs").join(path).is_file() => {
+                    failures.push(format!(
+                        "{tool}: docs/index.html links {path}, which docs/ does not have"
+                    ));
+                }
+                Some(_) => {}
+            }
+        }
+
+        if !failures.is_empty() {
+            panic!("shared-styles findings:\n  {}", failures.join("\n  "));
         }
     }
 
@@ -132,7 +162,8 @@ mod tests {
                 return Some(url);
             }
             for token in content.split(|character: char| {
-                character.is_whitespace() || matches!(character, '<' | '"' | '\'' | '`' | ')' | '(')
+                character.is_whitespace()
+                    || matches!(character, '<' | '>' | '"' | '\'' | '`' | ')' | '(')
             }) {
                 let url = token.trim_end_matches(|character: char| {
                     matches!(character, ',' | ';' | '.' | '\\')
@@ -150,7 +181,8 @@ mod tests {
 
     fn release_site_url(content: &str) -> Option<String> {
         for token in content.split(|character: char| {
-            character.is_whitespace() || matches!(character, '<' | '"' | '\'' | '`' | ')' | '(')
+            character.is_whitespace()
+                || matches!(character, '<' | '>' | '"' | '\'' | '`' | ')' | '(')
         }) {
             let url = token
                 .trim_end_matches(|character: char| matches!(character, ',' | ';' | '.' | '\\'));
