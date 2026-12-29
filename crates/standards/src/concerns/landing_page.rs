@@ -70,7 +70,7 @@ mod tests {
             }
 
             let tool_site = read(tools_dir().join(tool).join("docs/index.html"));
-            if !tool_site.contains("https://tools.maxeonyx.com") {
+            if !tool_site.contains("href=\"https://tools.maxeonyx.com\"") {
                 failures.push(format!(
                     "{tool}: tool site does not link back to https://tools.maxeonyx.com"
                 ));
@@ -162,7 +162,8 @@ mod tests {
                 return Some(url);
             }
             for token in content.split(|character: char| {
-                character.is_whitespace() || matches!(character, '<' | '"' | '\'' | '`' | ')' | '(')
+                character.is_whitespace()
+                    || matches!(character, '<' | '>' | '"' | '\'' | '`' | ')' | '(')
             }) {
                 let url = token.trim_end_matches(|character: char| {
                     matches!(character, ',' | ';' | '.' | '\\')
@@ -180,7 +181,8 @@ mod tests {
 
     fn release_site_url(content: &str) -> Option<String> {
         for token in content.split(|character: char| {
-            character.is_whitespace() || matches!(character, '<' | '"' | '\'' | '`' | ')' | '(')
+            character.is_whitespace()
+                || matches!(character, '<' | '>' | '"' | '\'' | '`' | ')' | '(')
         }) {
             let url = token
                 .trim_end_matches(|character: char| matches!(character, ',' | ';' | '.' | '\\'));

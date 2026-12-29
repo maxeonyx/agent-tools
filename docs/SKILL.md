@@ -33,22 +33,26 @@ Ship a small, discoverable tool repository with:
 
 ## Landing page requirements
 
-Use the established trunc/tmux-bridge aesthetic:
+Every page takes its look, light and dark, from `docs/site/v1.css` in the umbrella repository. Its comments say how to use it.
 
-- support light + dark mode,
-- keep typography and spacing clean,
-- include install commands and repo/site links.
+A tool's page:
 
-For each tool entry include:
+- links `https://tools.maxeonyx.com/site/v1.css`,
+- uses plain elements straight inside `<body>`: `h1` then a `p` for the tagline, `pre` for code, `dl` for commands and what they do, `h2`, `p`, `ol`, `footer`,
+- opens with a demo: a real run of the tool, which a test makes and compares with the page,
+- includes install commands and the repository link.
 
-- tool name,
-- binary name,
-- one-line description,
-- repository URL,
-- website URL,
-- install command snippet.
+The umbrella's landing page gives each tool:
 
-Include a small ecosystem footer section linking:
+- its name, as a link to its site,
+- why it exists,
+- its site and repository links, written as their addresses.
+
+It has no install commands.
+
+Before pushing an edit to `docs/site/v1.css`, look at the landing page and every tool's page with it at 390 and 1440 wide, and check that none scrolls sideways. The edit is live on all of them at once, and no test checks the layout.
+
+On each tool's page, include a small ecosystem footer section linking:
 
 - trunc,
 - tmux-bridge,

@@ -535,7 +535,8 @@ mod tests {
                 return Some(url);
             }
             for token in content.split(|character: char| {
-                character.is_whitespace() || matches!(character, '<' | '"' | '\'' | '`' | ')' | '(')
+                character.is_whitespace()
+                    || matches!(character, '<' | '>' | '"' | '\'' | '`' | ')' | '(')
             }) {
                 let url = token.trim_end_matches(|character: char| {
                     matches!(character, ',' | ';' | '.' | '\\')
@@ -553,7 +554,8 @@ mod tests {
 
     fn release_site_url(content: &str) -> Option<String> {
         for token in content.split(|character: char| {
-            character.is_whitespace() || matches!(character, '<' | '"' | '\'' | '`' | ')' | '(')
+            character.is_whitespace()
+                || matches!(character, '<' | '>' | '"' | '\'' | '`' | ')' | '(')
         }) {
             let url = token
                 .trim_end_matches(|character: char| matches!(character, ',' | ';' | '.' | '\\'));

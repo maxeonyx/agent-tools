@@ -5,227 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>maxeonyx agent-tools</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #fafafa;
-      --fg: #1a1a1a;
-      --muted: #666;
-      --border: #e0e0e0;
-      --code-bg: #f5f5f5;
-      --cmd: #1565c0;
-      --accent: #0f766e;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d0d0d;
-        --fg: #e8e8e8;
-        --muted: #888;
-        --border: #2a2a2a;
-        --code-bg: #1a1a1a;
-        --cmd: #90caf9;
-        --accent: #5eead4;
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 4rem 2rem;
-    }
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
-    }
-    .tagline {
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 2.5rem;
-      max-width: 50rem;
-    }
-    .cards {
-      display: grid;
-      gap: 1.2rem;
-    }
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.2rem;
-      background: color-mix(in oklab, var(--bg) 92%, transparent);
-    }
-    .card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 0.4rem;
-    }
-    .card h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-    .binary {
-      font-family: "SF Mono", "Fira Code", "Consolas", monospace;
-      font-size: 0.85rem;
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.15rem 0.45rem;
-      color: var(--cmd);
-      white-space: nowrap;
-    }
-    .desc {
-      color: var(--muted);
-      margin-bottom: 0.7rem;
-    }
-    .links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.8rem;
-      font-size: 0.95rem;
-    }
-    .links a {
-      color: var(--fg);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-    }
-    .links a:hover {
-      border-bottom-color: var(--accent);
-    }
-    .install {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.8rem 1rem;
-      overflow-x: auto;
-      font-family: "SF Mono", "Fira Code", "Consolas", monospace;
-      font-size: 0.84rem;
-      white-space: pre;
-    }
-    .section-title {
-      font-size: 1.35rem;
-      margin-top: 2.8rem;
-      margin-bottom: 0.8rem;
-    }
-    .old-tools .card {
-      border-style: dashed;
-    }
-    footer {
-      margin-top: 2.2rem;
-      padding-top: 1.6rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    footer a {
-      color: var(--fg);
-      text-decoration: none;
-    }
-    footer a:hover {
-      text-decoration: underline;
-    }
-    .ecosystem {
-      margin-top: 0.6rem;
-    }
-  </style>
+  <link rel="stylesheet" href="site/v1.css">
 </head>
 <body>
-  <div class="container">
-    <h1>maxeonyx agent-tools</h1>
-    <p class="tagline">A lightweight umbrella for Max's AI agent CLI tools: small focused binaries, pages, and skills that work well together.</p>
+  <h1>maxeonyx agent-tools</h1>
+  <p>Small, sharp command-line tools for AI agents.</p>
 
-    <section class="cards">
-      <article class="card">
-        <div class="card-head">
-          <h2>trunc</h2>
-          <span class="binary">trunc</span>
-        </div>
-        <p class="desc">Smart truncation for pipe output - bounded context for AI agents.</p>
-        <p class="links">
-          <a href="https://trunc.maxeonyx.com">Site</a>
-          <a href="https://github.com/maxeonyx/trunc">Repo</a>
-        </p>
-        <pre class="install">curl -Lo ~/.local/bin/trunc https://trunc.maxeonyx.com/releases/trunc-x86_64-linux
-chmod +x ~/.local/bin/trunc</pre>
-      </article>
+  <p>An agent wastes its context on output it didn't need. It can't type your password, or see the terminal you're looking at. It can skip writing the test first, and nothing stops it. Each of these tools takes away one problem like that.</p>
 
-      <article class="card">
-        <div class="card-head">
-          <h2>tmux-bridge</h2>
-          <span class="binary">tb</span>
-        </div>
-        <p class="desc">Let AI agents run commands in your interactive terminal session.</p>
-        <p class="links">
-          <a href="https://tmux-bridge.maxeonyx.com">Site</a>
-          <a href="https://github.com/maxeonyx/tmux-bridge">Repo</a>
-        </p>
-        <pre class="install">curl -Lo ~/.local/bin/tb https://tmux-bridge.maxeonyx.com/releases/tb-x86_64-linux
-chmod +x ~/.local/bin/tb</pre>
-      </article>
+  <h2><a href="https://trunc.maxeonyx.com">trunc</a></h2>
+  <p>Agents have to read what a command prints, but long output wastes their context and hides the part that matters. Piped through trunc, it becomes the beginning, the end, and the matches the agent asked for, up to a limit.</p>
+  <p><a href="https://trunc.maxeonyx.com">trunc.maxeonyx.com</a> · <a href="https://github.com/maxeonyx/trunc">github.com/maxeonyx/trunc</a></p>
 
-      <article class="card">
-        <div class="card-head">
-          <h2>dotsync</h2>
-          <span class="binary">dotsync</span>
-        </div>
-        <p class="desc">Agent-first dotfile sync with scope branches and merge cascades.</p>
-        <p class="links">
-          <a href="https://dotsync.maxeonyx.com">Site</a>
-          <a href="https://github.com/maxeonyx/dotsync">Repo</a>
-        </p>
-        <pre class="install">curl -Lo ~/.local/bin/dotsync https://dotsync.maxeonyx.com/releases/dotsync-x86_64-linux
-chmod +x ~/.local/bin/dotsync</pre>
-      </article>
+  <h2><a href="https://tmux-bridge.maxeonyx.com">tmux-bridge</a> <code>tb</code></h2>
+  <p>When a command needs a password or an answer, an agent has to ask you to run it and paste back what it said. With tb you share one terminal: the agent runs commands in it, you can type in it at any time, and you both see what happens.</p>
+  <p><a href="https://tmux-bridge.maxeonyx.com">tmux-bridge.maxeonyx.com</a> · <a href="https://github.com/maxeonyx/tmux-bridge">github.com/maxeonyx/tmux-bridge</a></p>
 
-      <article class="card">
-        <div class="card-head">
-          <h2>tdd-ratchet</h2>
-          <span class="binary">cargo-ratchet</span>
-        </div>
-        <p class="desc">Enforce strict TDD workflow via git history.</p>
-        <p class="links">
-          <a href="https://tdd-ratchet.maxeonyx.com">Site</a>
-          <a href="https://github.com/maxeonyx/tdd-ratchet-rs">Repo</a>
-        </p>
-        <pre class="install"># Linux x86_64, latest release
-curl -Lo ~/.local/bin/cargo-ratchet https://tdd-ratchet.maxeonyx.com/releases/cargo-ratchet-x86_64-linux
-chmod +x ~/.local/bin/cargo-ratchet
+  <h2><a href="https://dotsync.maxeonyx.com">dotsync</a></h2>
+  <p>Config drifts apart between machines. Some of it belongs on all of them, some on one operating system, some on one machine. dotsync keeps it all in one repository as plain files, with no templates or symlinks, so that an agent can change it and pass the change on reliably.</p>
+  <p><a href="https://dotsync.maxeonyx.com">dotsync.maxeonyx.com</a> · <a href="https://github.com/maxeonyx/dotsync">github.com/maxeonyx/dotsync</a></p>
 
-# Alternative: build from source (crates.io has only an old 0.1.0)
-cargo install --git https://github.com/maxeonyx/tdd-ratchet-rs --locked</pre>
-      </article>
-    </section>
+  <h2><a href="https://tdd-ratchet.maxeonyx.com">tdd-ratchet</a> <code>cargo ratchet</code></h2>
+  <p>Writing the test first is easy to skip, and then the tests check what was built instead of saying what should be. tdd-ratchet reads a Rust project's git history and refuses a new test that never failed.</p>
+  <p><a href="https://tdd-ratchet.maxeonyx.com">tdd-ratchet.maxeonyx.com</a> · <a href="https://github.com/maxeonyx/tdd-ratchet-rs">github.com/maxeonyx/tdd-ratchet-rs</a></p>
 
-    <h2 class="section-title">Old tools</h2>
-    <section id="old-tools" class="cards old-tools">
-      <article class="card">
-        <div class="card-head">
-          <h2>oc</h2>
-          <span class="binary">archived</span>
-        </div>
-        <p class="desc">Historical OpenCode session manager. OpenCode adopted the capabilities that made the separate tool useful, so development ended.</p>
-        <p class="links">
-          <a href="https://oc.maxeonyx.com">Historical site</a>
-          <a href="https://github.com/maxeonyx/oc">Archived source</a>
-        </p>
-      </article>
-    </section>
+  <h2 id="old-tools">Old tools</h2>
+  <h3><a href="https://oc.maxeonyx.com">oc</a></h3>
+  <p>An OpenCode session manager, now archived. OpenCode adopted the capabilities that made the separate tool useful, so development ended.</p>
+  <p><a href="https://oc.maxeonyx.com">oc.maxeonyx.com</a> · <a href="https://github.com/maxeonyx/oc">github.com/maxeonyx/oc</a></p>
 
-    <footer>
-      Pattern and skill: <a href="https://github.com/maxeonyx/agent-tools/blob/main/docs/SKILL.md">agent-tools/SKILL.md</a>
-      <p class="ecosystem">Maintained: <a href="https://trunc.maxeonyx.com">trunc</a> | <a href="https://tmux-bridge.maxeonyx.com">tb</a> | <a href="https://dotsync.maxeonyx.com">dotsync</a> | <a href="https://tdd-ratchet.maxeonyx.com">tdd-ratchet</a></p>
-      <p class="ecosystem">Old tools: <a href="https://oc.maxeonyx.com">oc</a></p>
-    </footer>
-  </div>
+  <footer>
+    <p>To make another tool like these: <a href="https://github.com/maxeonyx/agent-tools/blob/main/docs/SKILL.md">agent-tools/SKILL.md</a></p>
+  </footer>
 </body>
 </html>
